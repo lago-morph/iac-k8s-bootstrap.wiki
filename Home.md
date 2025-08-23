@@ -19,3 +19,8 @@ The objective is to create a cloud-hosted experimentation environment to learn a
 - Modify browser to trust self-signed CA
 
 ## Bootstrap
+
+
+- clone public git repo
+- `make bootstrap`
+  - 
