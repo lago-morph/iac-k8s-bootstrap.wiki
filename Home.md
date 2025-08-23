@@ -7,6 +7,7 @@ The objective is to create a cloud-hosted experimentation environment to learn a
 ## Preparation
 
 - Save information about cloud account
+- Install cloud provider CLI
 - Generate personal SSH key
 - Generate self-signed certificate authority (CA) data
 - Set local environment variables to point at the things above
