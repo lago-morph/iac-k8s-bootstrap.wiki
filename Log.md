@@ -38,4 +38,9 @@ cat << EOF > changes.json
         ]
     }
 EOF
+
+aws route53 change-resource-record-sets --hosted-zone-id $ZONE_ID --change-batch file://changes.json
+
+# Check to see if it has been validated (this can take 30 seconds to 15 minutes depending on your luck)
+aws acm get-certificate --certificate-arn $CERT_ARN
 ```
