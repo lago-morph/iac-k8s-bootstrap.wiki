@@ -21,13 +21,13 @@ nodeGroups:
         ebs: true
         efs: true
 
+autoModeConfig:
+    enabled: true
+    nodePools: []
+
 addons:
   - name: "metrics-server"
   - name: "eks-pod-identity-agent"
-  - name: "eks-node-monitoring-agent"
-  - name: "aws-ebs-csi-driver"
-  - name: "cert-manager"
-  - name: "amazon-cloudwatch-observability"
   - name: "vpc-cni"
   - name: "external-dns"
   - name: "kube-proxy"
