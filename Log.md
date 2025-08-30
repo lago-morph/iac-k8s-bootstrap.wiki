@@ -1,5 +1,45 @@
 # 2025-08-30
 
+## EKS cluster with eksctl
+
+```
+cat << EOF > cluster.yaml
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: basic-cluster
+  region: us-east-1
+
+nodeGroups:
+  - name: ng-1
+    instanceType: t3.medium
+    desiredCapacity: 4
+    volumeSize: 80
+    iam:
+      withAddonPolicies:
+        ebs: true
+        efs: true
+
+addons:
+  - name: "metrics-server"
+  - name: "eks-pod-identity-agent"
+  - name: "eks-node-monitoring-agent"
+  - name: "aws-ebs-csi-driver"
+  - name: "cert-manager"
+  - name: "amazon-cloudwatch-observability"
+  - name: "vpc-cni"
+  - name: "external-dns"
+  - name: "kube-proxy"
+  - name: "coredns"
+  - name: "aws-efs-csi-driver"
+EOF
+```
+
+```
+eksctl create cluster -f cluster.yaml
+```
+
 ## Creating TLS cert from AWS command line
 
 ```
