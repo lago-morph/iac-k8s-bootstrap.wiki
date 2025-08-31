@@ -1,5 +1,16 @@
 # 2025-08-30
 
+## External DNS addon
+
+I get the following error message when installing this:
+```
+IAM permissions are required for "external-dns" addon; the recommended way to provide IAM permissions for "external-dns" addon is via pod identity associations; after addon creation is completed, add all recommended policies to the config file, under `addon.PodIdentityAssociations`, and run `eksctl update addon`
+2025-08-30 22:41:05 [ℹ]  creating addon: external-dns
+Error: addon status transitioned to "DEGRADED"
+```
+
+So I think this means I need to install the pod identity association addon first?
+
 ## EKS cluster with eksctl
 
 ```
