@@ -12,7 +12,7 @@ flowchart LR
     team-alpha[Created by members of team alpha]:::teamAlphaClass
   end
 ```
-`ApplicationSet` is used instead of `Application` because I can pass arguments (e.g., domain name) to them through k8s annotations and use those arguments when creating the `Application`.
+`ApplicationSet` is used to pass arguments (e.g., domain name) using k8s annotations and then use those arguments when creating the `Application`.
 
 ```mermaid
 flowchart RL
@@ -38,18 +38,22 @@ flowchart RL
       subgraph ns-admin-config[_Namespace_ admin-config]
         subgraph dir-admin-config[_dir_ config]
             applicationset-keycloak["`_ApplicationSet_ keycloak
-                                _**scans**_ iac-k8s-admin/keycloak
                                 _**in**_ iac-k8s-admin/config`"]:::adminClass
             applicationset-monitoring["`_ApplicationSet_ monitoring
-                                _**scans**_ iac-k8s-admin/monitoring
                                 _**in**_ iac-k8s-admin/config`"]:::adminClass
             applicationset-argo-workflows["`_ApplicationSet_ argo-workflows
-                                _**scans**_ iac-k8s-admin/argo-workflows
                                 _**in**_ iac-k8s-admin/config`"]:::adminClass
             proj-team-alpha["`_Project_ team-alpha`"]:::adminForTeamAlphaClass
             application-team-alpha["`_Application_ team-alpha`"]:::adminForTeamAlphaClass
             repo-team-alpha["`_Repository_ team-alpha`"]:::adminForTeamAlphaClass
         end
+            application-keycloak["`_Application_ keycloak
+                                _**scans**_ iac-k8s-admin/keycloak`"]:::adminClass
+            application-monitoring["`_Application_ monitoring
+                                _**scans**_ iac-k8s-admin/monitoring`"]:::adminClass
+            application-argo-workflows["`_Application_ argo-workflows
+                                _**scans**_ iac-k8s-admin/argo-workflows`"]:::adminClass
+
       end
       subgraph ns-admin-keycloak[_Namespace_ admin-keycloak]
         k8s-keycloak[_Deployment_ Keycloak]:::adminClass
@@ -63,10 +67,16 @@ flowchart RL
       end
     end
   end
-  applicationset-keycloak--- |manages lifecycle of|k8s-keycloak
-  applicationset-monitoring--- |manages lifecycle of|k8s-prometheus
-  applicationset-monitoring--- |manages lifecycle of|k8s-grafana
-  applicationset-argo-workflows--- |manages lifecycle of|k8s-argo-workflows
+  applicationset-keycloak--- |generates|application-keycloak
+  applicationset-monitoring--- |generates|application-monitoring
+  applicationset-argo-workflows--- |generates|application-argo-workflows 
+  application-keycloak--- |member of|proj-admin
+  application-monitoring--- |member of|proj-admin
+  application-argo-workflows--- |member of|proj-admin
+  application-keycloak--- |manages lifecycle of|k8s-keycloak
+  application-monitoring--- |manages lifecycle of|k8s-prometheus
+  application-monitoring--- |manages lifecycle of|k8s-grafana
+  application-argo-workflows--- |manages lifecycle of|k8s-argo-workflows
   application-admin--- |manages lifecycle of|dir-admin-config
   application-admin--- |member of|proj-admin
   proj-admin--- |can access|repo-admin
