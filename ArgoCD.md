@@ -16,7 +16,6 @@ flowchart TD
       
       subgraph ns-admin-config[_Namespace_ admin-config]
         subgraph dir-admin-config[_dir_ config]
-          subgraph dir-admin-config-applicationset[_dir_ config/applicationset]
             applicationset-keycloak["`_ApplicationSet_ keycloak
                                 _**scans**_ iac-k8s-admin/keycloak
                                 _**in**_ iac-k8s-admin/config`"]
@@ -26,18 +25,9 @@ flowchart TD
             applicationset-argo-workflows["`_ApplicationSet_ argo-workflows
                                 _**scans**_ iac-k8s-admin/argo-workflows
                                 _**in**_ iac-k8s-admin/config`"]
-          end
-          subgraph dir-admin-config-teams[_dir_ config/teams]
-   
-            proj-team-alpha["`_Project_ team-alpha
-                  _**in**_ iac-k8s-admin/config`"]
-            application-team-alpha["`_Application_ team-alpha
-                    _**scans**_ iac-k8s-team-alpha/config
-                  _**in**_ iac-k8s-admin/config`"]
-            repo-team-alpha["`_Repository_ team-alpha
-                  _**access**_ to iac-k8s-team-alpha
-                  _**in**_ iac-k8s-admin/config`"]
-          end
+            proj-team-alpha["`_Project_ team-alpha`"]
+            application-team-alpha["`_Application_ team-alpha`"]
+            repo-team-alpha["`_Repository_ team-alpha`"]
         end
       end
       subgraph ns-admin-keycloak[_Namespace_ admin-keycloak]
@@ -51,6 +41,35 @@ flowchart TD
         k8s-argo-workflows[_Deployment_ argo-workflows]
       end
     end
+  end
+  applicationset-keycloak--- |manages lifecycle of|k8s-keycloak
+  applicationset-monitoring--- |manages lifecycle of|k8s-prometheus
+  applicationset-monitoring--- |manages lifecycle of|k8s-grafana
+  applicationset-argo-workflows--- |manages lifecycle of|k8s-argo-workflows
+  application-admin--- |manages lifecycle of|dir-admin-config
+  application-admin--- |member of|proj-admin
+  proj-admin--- |can access|repo-admin
+```
+```mermaid
+flowchart TD
+  
+  subgraph cluster[K8s Cluster]
+     
+      subgraph ns-admin-config[_Namespace_ admin-config]
+        subgraph dir-admin-config[_dir_ config]
+               applicationset-keycloak["`_ApplicationSet_ keycloak`"]
+            applicationset-monitoring["`_ApplicationSet_ monitoring`"]
+            applicationset-argo-workflows["`_ApplicationSet_ argo-workflows`"]
+            proj-team-alpha["`_Project_ team-alpha
+                  _**in**_ iac-k8s-admin/config`"]
+            application-team-alpha["`_Application_ team-alpha
+                    _**scans**_ iac-k8s-team-alpha/config
+                  _**in**_ iac-k8s-admin/config`"]
+            repo-team-alpha["`_Repository_ team-alpha
+                  _**access**_ to iac-k8s-team-alpha
+                  _**in**_ iac-k8s-admin/config`"]
+        end
+      end
     subgraph ns-team-alpha-wildcard[_NS group_ team-alpha-*]
       subgraph ns-team-alpha-config[_Namespace_ team-alpha-config]
         applicationset-nginx["`_ApplicationSet_ nginx
@@ -62,13 +81,6 @@ flowchart TD
       end
     end
   end
-  applicationset-keycloak--- |manages lifecycle of|k8s-keycloak
-  applicationset-monitoring--- |manages lifecycle of|k8s-prometheus
-  applicationset-monitoring--- |manages lifecycle of|k8s-grafana
-  applicationset-argo-workflows--- |manages lifecycle of|k8s-argo-workflows
-  application-admin--- |manages lifecycle of|dir-admin-config
-  application-admin--- |member of|proj-admin
-  proj-admin--- |can access|repo-admin
   proj-team-alpha--- |can access|repo-team-alpha
   application-team-alpha--- |member of|proj-team-alpha
   application-team-alpha--- |manages lifecycle of|applicationset-nginx
