@@ -2,34 +2,34 @@
 flowchart TD
   
   subgraph cluster[K8s Cluster]
-    subgraph ns-argocd[ArgoCD Namespace]
-      proj-admin[Project Admin]
-      proj-team-alpha[Project Team Alpha]
-      repo-bootstrap[Repository Bootstrap]
+    subgraph ns-argocd[_Namespace_ argocd]
+      proj-admin[_Project_ admin]
+      proj-team-alpha[_Project_ team-alpha]
+      repo-bootstrap[_Repository_ bootstrap]
     end
-    subgraph ns-admin-wildcard[admin-* Namespace]
-      subgraph ns-admin-keycloak[admin-keycloak Namespace]
-        k8s-keycloak[Keycloak Deployment]
+    subgraph ns-admin-wildcard[_Namespace group_ admin-*]
+      subgraph ns-admin-keycloak[_Namespace_ admin-keycloak]
+        k8s-keycloak[_Deployment_ Keycloak]
       end
-      subgraph ns-admin-config[admin-config Namespace]
-        repo-admin[Repository Admin]
-        applicationset-keycloak[ApplicationSet Keycloak]
+      subgraph ns-admin-config[_Namespace_ admin-config]
+        repo-admin[_Repository_ admin]
+        applicationset-keycloak[_ApplicationSet_ keycloak]
       end
     end
-    subgraph ns-team-alpha-wildcard[team-alpha-* Namespace]
-      subgraph ns-team-alpha-config[Team Alpha Config Namespace]
-        repo-team-alpha[Repository Team Alpha]
-        applicationset-nginx[ApplicationSet NGINX]
+    subgraph ns-team-alpha-wildcard[_Namespace group_ team-alpha-*]
+      subgraph ns-team-alpha-config[_Namespace_ team-alpha-config]
+        repo-team-alpha[_Repository_ team-alpha]
+        applicationset-nginx[_ApplicationSet_ nginx]
       end
-      subgraph ns-team-alpha-nginx[team-alpha-nginx Namespace]
-        k8s-nginx[NGNIX Deployment]
+      subgraph ns-team-alpha-nginx[_Namespace_ team-alpha-nginx]
+        k8s-nginx[_Deployment_ nginx]
       end
     end
   end
   subgraph github[GitHub]
-    git-iac-k8s-bootstrap[Git iac-k8s-bootstrap]
-    git-iac-k8s-admin[Git iac-k8s-admin]
-    git-iac-k8s-team-alpha[Git iac-k8s-team-alpha]
+    git-iac-k8s-bootstrap[_Git_ iac-k8s-bootstrap]
+    git-iac-k8s-admin[_Git_ iac-k8s-admin]
+    git-iac-k8s-team-alpha[_Git_ iac-k8s-team-alpha]
   end
   proj-admin--- |grants access to|ns-admin-wildcard
   proj-team-alpha--- |grants access to|ns-team-alpha-wildcard
