@@ -15,23 +15,30 @@ flowchart TD
     subgraph ns-admin-wildcard[_NS group_ admin-*]
       
       subgraph ns-admin-config[_Namespace_ admin-config]
-        applicationset-keycloak["`_ApplicationSet_ keycloak
+        subgraph dir-admin-config[_dir_ config]
+          subgraph dir-admin-config-applicationset[_dir_ config/applicationset]
+            applicationset-keycloak["`_ApplicationSet_ keycloak
                                 _**scans**_ iac-k8s-admin/keycloak
                                 _**in**_ iac-k8s-admin/config`"]
-        applicationset-monitoring["`_ApplicationSet_ monitoring
+            applicationset-monitoring["`_ApplicationSet_ monitoring
                                 _**scans**_ iac-k8s-admin/monitoring
                                 _**in**_ iac-k8s-admin/config`"]
-        applicationset-argo-workflows["`_ApplicationSet_ argo-workflows
+            applicationset-argo-workflows["`_ApplicationSet_ argo-workflows
                                 _**scans**_ iac-k8s-admin/argo-workflows
                                 _**in**_ iac-k8s-admin/config`"]
-        proj-team-alpha["`_Project_ team-alpha
+          end
+          subgraph dir-admin-config-teams[_dir_ config/teams]
+   
+            proj-team-alpha["`_Project_ team-alpha
                   _**in**_ iac-k8s-admin/config`"]
-        application-team-alpha["`_Application_ team-alpha
+            application-team-alpha["`_Application_ team-alpha
                     _**scans**_ iac-k8s-team-alpha/config
                   _**in**_ iac-k8s-admin/config`"]
-        repo-team-alpha["`_Repository_ team-alpha
+            repo-team-alpha["`_Repository_ team-alpha
                   _**access**_ to iac-k8s-team-alpha
                   _**in**_ iac-k8s-admin/config`"]
+          end
+        end
       end
       subgraph ns-admin-keycloak[_Namespace_ admin-keycloak]
         k8s-keycloak[_Deployment_ Keycloak]
@@ -46,7 +53,9 @@ flowchart TD
     end
     subgraph ns-team-alpha-wildcard[_NS group_ team-alpha-*]
       subgraph ns-team-alpha-config[_Namespace_ team-alpha-config]
-        applicationset-nginx[_ApplicationSet_ nginx]
+        applicationset-nginx["`_ApplicationSet_ nginx
+                                _**scans**_ iac-k8s-team-alpha/nginx
+                                _**in**_ iac-k8s-team-alpha/config`"]
       end
       subgraph ns-team-alpha-nginx[_Namespace_ team-alpha-nginx]
         k8s-nginx[_Deployment_ nginx]
@@ -60,10 +69,14 @@ flowchart TD
   application-admin--- |manages lifecycle of|applicationset-keycloak
   application-admin--- |manages lifecycle of|applicationset-monitoring
   application-admin--- |manages lifecycle of|applicationset-argo-workflows
+  application-admin--- |manages lifecycle of|proj-team-alpha
+  application-admin--- |manages lifecycle of|repo-team-alpha
+  application-admin--- |manages lifecycle of|application-team-alpha
   application-admin--- |member of|proj-admin
   proj-admin--- |can access|repo-admin
-  application-team-alpha--- |member of|proj-team-alpha
   proj-team-alpha--- |can access|repo-team-alpha
+  application-team-alpha--- |member of|proj-team-alpha
+  application-team-alpha--- |manages lifecycle of|applicationset-nginx
 ```
 ```mermaid
 flowchart TD
