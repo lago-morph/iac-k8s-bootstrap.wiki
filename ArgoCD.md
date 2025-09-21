@@ -3,8 +3,7 @@ flowchart TD
   
   subgraph cluster[K8s Cluster]
     subgraph ns-argocd[_Namespace_ argocd]
-      proj-admin[_Project_ admin\niac]
-      proj-team-alpha[_Project_ team-alpha]
+      proj-admin[_Project_ admin]
       repo-bootstrap[_Repository_ bootstrap]
       application-admin[_Application_ admin]
     end
@@ -13,7 +12,9 @@ flowchart TD
         k8s-keycloak[_Deployment_ Keycloak]
       end
       subgraph ns-admin-config[_Namespace_ admin-config]
-        repo-admin[_Repository_ admin]
+        repo-admin["`_Repository_ admin
+                    **file** iac-k8s-bootstrap/config
+                    **git** iac-k8s-admin`"]
         applicationset-keycloak[_ApplicationSet_ keycloak]
       end
     end
