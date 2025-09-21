@@ -1,12 +1,28 @@
 ```mermaid
-flowchart TD
+flowchart LR
   classDef bootstrapClass fill:#ffa
   classDef adminClass fill:#8df
   classDef adminForTeamAlphaClass fill:#bfb
   classDef teamAlphaClass fill:#fcc
+
+  subgraph Legend
+    bootstrap[Created during bootstrap]:::bootstrapClass
+    admin[Created by admins for platform services]:::adminClass
+    admin-for-team-alpha[Created by admins for teams]:::adminForTeamAlphaClass
+    team-alpha[Created by members of team alpha]:::teamAlphaClass
+  end
+```
+```mermaid
+flowchart RL
+  classDef bootstrapClass fill:#ffa
+  classDef adminClass fill:#8df
+  classDef adminForTeamAlphaClass fill:#bfb
+  classDef teamAlphaClass fill:#fcc
+
   subgraph cluster[K8s Cluster]
     subgraph ns-argocd[_Namespace_ argocd]
       proj-admin["`_Project_ admin
+                  _**deploy to**_ admin-*
                   _**created by bootstrap**_`"]:::bootstrapClass
       application-admin["`_Application_ admin
                   _**scans**_ iac-k8s-admin/config
@@ -54,7 +70,7 @@ flowchart TD
   proj-admin--- |can access|repo-admin
 ```
 ```mermaid
-flowchart TD
+flowchart RL
   classDef bootstrapClass fill:#ffa
   classDef adminClass fill:#8df
   classDef adminForTeamAlphaClass fill:#bfb
@@ -68,6 +84,7 @@ flowchart TD
             applicationset-monitoring["`_ApplicationSet_ monitoring`"]:::adminClass
             applicationset-argo-workflows["`_ApplicationSet_ argo-workflows`"]:::adminClass
             proj-team-alpha["`_Project_ team-alpha
+                  _**deploy to**_ team-alpha-*
                   _**in**_ iac-k8s-admin/config`"]:::adminForTeamAlphaClass
             application-team-alpha["`_Application_ team-alpha
                     _**scans**_ iac-k8s-team-alpha/config
