@@ -26,7 +26,7 @@ flowchart RL
   subgraph cluster[K8s Cluster]
     subgraph ns-argocd[_Namespace_ argocd]
       proj-admin["`_Project_ admin
-                  _**deploy to**_ admin-*
+                  _**can deploy to**_ admin-*
                   _**created by bootstrap**_`"]:::bootstrapClass
       application-admin["`_Application_ admin
                   _**scans**_ iac-k8s-admin/config
@@ -38,7 +38,7 @@ flowchart RL
     subgraph ns-admin-wildcard[_NS group_ admin-*]
       
       subgraph ns-admin-config[_Namespace_ admin-config]
-        subgraph dir-admin-config[_dir_ config]
+        subgraph dir-admin-config[_dir_ iac-k8s-admin/config]
             applicationset-keycloak["`_ApplicationSet_ keycloak
                                 _**in**_ iac-k8s-admin/config`"]:::adminClass
             applicationset-monitoring["`_ApplicationSet_ monitoring
@@ -88,17 +88,19 @@ flowchart RL
   classDef bootstrapClass fill:#ffa
   classDef adminClass fill:#8df
   classDef adminForTeamAlphaClass fill:#bfb
+  classDef adminForTeamAlphaGenClass fill:#dfd
   classDef teamAlphaClass fill:#fcc
+  classDef teamAlphaGenClass fill:#fee
 
   subgraph cluster[K8s Cluster]
      
       subgraph ns-admin-config[_Namespace_ admin-config]
-        subgraph dir-admin-config[_dir_ config]
-               applicationset-keycloak["`_ApplicationSet_ keycloak`"]:::adminClass
+        subgraph dir-admin-config[_dir_ iac-k8s-admin/config]
+            applicationset-keycloak["`_ApplicationSet_ keycloak`"]:::adminClass
             applicationset-monitoring["`_ApplicationSet_ monitoring`"]:::adminClass
             applicationset-argo-workflows["`_ApplicationSet_ argo-workflows`"]:::adminClass
             proj-team-alpha["`_Project_ team-alpha
-                  _**deploy to**_ team-alpha-*
+                  _**can deploy to**_ team-alpha-*
                   _**in**_ iac-k8s-admin/config`"]:::adminForTeamAlphaClass
             application-team-alpha["`_Application_ team-alpha
                     _**scans**_ iac-k8s-team-alpha/config
@@ -107,20 +109,36 @@ flowchart RL
                   _**access**_ to iac-k8s-team-alpha
                   _**in**_ iac-k8s-admin/config`"]:::adminForTeamAlphaClass
         end
+
       end
     subgraph ns-team-alpha-wildcard[_NS group_ team-alpha-*]
       subgraph ns-team-alpha-config[_Namespace_ team-alpha-config]
-        applicationset-nginx["`_ApplicationSet_ nginx
-                                _**scans**_ iac-k8s-team-alpha/nginx
-                                _**in**_ iac-k8s-team-alpha/config`"]:::teamAlphaClass
+        subgraph dir-team-alpha-config[_dir_ iac-k8s-team-alpha/config]
+          applicationset-nginx["`_ApplicationSet_ nginx
+                                  _**in**_ iac-k8s-team-alpha/config`"]:::teamAlphaClass
+          applicationset-wordpress["`_ApplicationSet_ wordpress
+                                  _**in**_ iac-k8s-team-alpha/config`"]:::teamAlphaClass
+        end
+        application-nginx["`_Application_ nginx
+                                  _**scans**_ iac-k8s-team-alpha/nginx`"]:::teamAlphaGenClass
+        application-wordpress["`_Application_ wordpress
+                                  _**scans**_ iac-k8s-team-alpha/wordpress`"]:::teamAlphaGenClass
       end
       subgraph ns-team-alpha-nginx[_Namespace_ team-alpha-nginx]
-        k8s-nginx[_Deployment_ nginx]:::teamAlphaClass
+        k8s-nginx[_Deployment_ nginx]:::teamAlphaGenClass
+      end
+      subgraph ns-team-alpha-wordpress[_Namespace_ team-alpha-wordpress]
+        k8s-wordpress[_Deployment_ wordpress]:::teamAlphaGenClass
       end
     end
   end
   proj-team-alpha--- |can access|repo-team-alpha
   application-team-alpha--- |member of|proj-team-alpha
-  application-team-alpha--- |manages lifecycle of|applicationset-nginx
-  applicationset-nginx--- |manages lifecycle of|k8s-nginx
+  application-team-alpha--- |manages lifecycle of|dir-team-alpha-config
+  applicationset-nginx--- |generates|application-nginx
+  application-nginx--- |manages lifecycle of|k8s-nginx
+  applicationset-wordpress--- |generates|application-wordpress
+  application-wordpress--- |manages lifecycle of|k8s-wordpress
+  application-nginx--- |member of|proj-team-alpha
+  application-wordpress--- |member of|proj-team-alpha
 ```
