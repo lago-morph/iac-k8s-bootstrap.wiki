@@ -2,6 +2,7 @@
 flowchart LR
   classDef bootstrapClass fill:#ffa
   classDef adminClass fill:#8df
+  
   classDef adminForTeamAlphaClass fill:#bfb
   classDef teamAlphaClass fill:#fcc
 
@@ -18,6 +19,7 @@ flowchart LR
 flowchart RL
   classDef bootstrapClass fill:#ffa
   classDef adminClass fill:#8df
+  classDef adminGenClass fill:#dff
   classDef adminForTeamAlphaClass fill:#bfb
   classDef teamAlphaClass fill:#fcc
 
@@ -48,22 +50,22 @@ flowchart RL
             repo-team-alpha["`_Repository_ team-alpha`"]:::adminForTeamAlphaClass
         end
             application-keycloak["`_Application_ keycloak
-                                _**scans**_ iac-k8s-admin/keycloak`"]:::adminClass
+                                _**scans**_ iac-k8s-admin/keycloak`"]:::adminGenClass
             application-monitoring["`_Application_ monitoring
-                                _**scans**_ iac-k8s-admin/monitoring`"]:::adminClass
+                                _**scans**_ iac-k8s-admin/monitoring`"]:::adminGenClass
             application-argo-workflows["`_Application_ argo-workflows
-                                _**scans**_ iac-k8s-admin/argo-workflows`"]:::adminClass
+                                _**scans**_ iac-k8s-admin/argo-workflows`"]:::adminGenClass
 
       end
       subgraph ns-admin-keycloak[_Namespace_ admin-keycloak]
-        k8s-keycloak[_Deployment_ Keycloak]:::adminClass
+        k8s-keycloak[_Deployment_ Keycloak]:::adminGenClass
       end
       subgraph ns-admin-monitoring[_Namespace_ admin-monitoring]
-        k8s-prometheus[_Deployment_ prometheus]:::adminClass
-        k8s-grafana[_Deployment_ grafana]:::adminClass
+        k8s-prometheus[_Deployment_ prometheus]:::adminGenClass
+        k8s-grafana[_Deployment_ grafana]:::adminGenClass
       end
       subgraph ns-admin-argo-workflows[_Namespace_ admin-argo-workflows]
-        k8s-argo-workflows[_Deployment_ argo-workflows]:::adminClass
+        k8s-argo-workflows[_Deployment_ argo-workflows]:::adminGenClass
       end
     end
   end
