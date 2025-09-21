@@ -12,6 +12,8 @@ flowchart LR
     team-alpha[Created by members of team alpha]:::teamAlphaClass
   end
 ```
+`ApplicationSet` is used instead of `Application` because I can pass arguments (e.g., domain name) to them through k8s annotations and use those arguments when creating the `Application`.
+
 ```mermaid
 flowchart RL
   classDef bootstrapClass fill:#ffa
