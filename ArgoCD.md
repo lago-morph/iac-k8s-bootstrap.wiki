@@ -3,7 +3,7 @@ flowchart TD
   
   subgraph cluster[K8s Cluster]
     subgraph ns-argocd[_Namespace_ argocd]
-      proj-admin[_Project_ admin]
+      proj-admin[_Project_ admin\niac]
       proj-team-alpha[_Project_ team-alpha]
       repo-bootstrap[_Repository_ bootstrap]
       application-admin[_Application_ admin]
